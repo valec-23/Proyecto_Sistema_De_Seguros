@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Cliente</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand text-decoration-none" th:href="@{/clientes}">
+            Sistema de Gestión de Seguros
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-body p-4">
+
+                    <h2 class="mb-2">Editar Cliente</h2>
+
+                    <p class="text-muted mb-4">
+                        Al editar el nombre del cliente, también se verá actualizado en el listado de pólizas porque ambos módulos usan la misma lista temporal.
+                    </p>
+
+                    <form th:action="@{/clientes/actualizar}"
+                          th:object="${cliente}"
+                          method="post">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre completo</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{nombre}"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Cédula</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{cedula}"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Correo electrónico</label>
+                            <input type="email"
+                                   class="form-control"
+                                   th:field="*{correo}"
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Teléfono</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{telefono}"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Guardar Cambios
+                        </button>
+
+                        <a th:href="@{/clientes}" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

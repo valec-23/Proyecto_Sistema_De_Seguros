@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Empresarial | Aseguradora Sucre</title>
+
+    <style>
+        :root {
+            --azul: #062D77;
+            --azul-secundario: #0A4ABF;
+            --verde: #00A86B;
+            --dorado: #D4A94D;
+            --fondo: #F5F7FA;
+            --texto: #1E293B;
+            --gris: #667085;
+            --blanco: #FFFFFF;
+            --rojo: #DC2626;
+            --naranja: #F59E0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--azul), var(--azul-secundario));
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(6, 45, 119, 0.25);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--verde);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .logo h2 {
+            font-size: 21px;
+        }
+
+        .logo span {
+            color: var(--dorado);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+            font-weight: bold;
+            opacity: 0.9;
+        }
+
+        nav a:hover {
+            color: var(--dorado);
+        }
+
+        .hero {
+            padding: 70px 8%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 168, 107, 0.12);
+            color: var(--verde);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            color: var(--azul);
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            color: var(--gris);
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 680px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+                display: flex;
+                gap: 18px;
+                flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn {
+            min-width: 180px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .hero-buttons .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--verde);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--azul);
+            border: 1px solid #D9E2F2;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(6, 45, 119, 0.12);
+            border: 1px solid #E8EEF8;
+        }
+
+        .panel h3 {
+            color: var(--azul);
+            margin-bottom: 14px;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-bottom: 1px solid #EEF2F7;
+            font-size: 14px;
+        }
+
+        .status strong {
+            color: var(--azul);
+        }
+
+        .section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            color: var(--azul);
+            font-size: 32px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: var(--gris);
+            margin-top: 10px;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 26px;
+            border: 1px solid #E8EEF8;
+            box-shadow: 0 12px 30px rgba(6, 45, 119, 0.06);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(6, 45, 119, 0.12);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(10, 74, 191, 0.10);
+            color: var(--azul);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            color: var(--azul);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--gris);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .simulator {
+            background: linear-gradient(135deg, var(--azul), #03153A);
+            color: white;
+            border-radius: 26px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            box-shadow: 0 20px 45px rgba(6, 45, 119, 0.22);
+        }
+
+        .simulator h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .simulator p {
+            color: #D6E2FF;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .form-box {
+            background: white;
+            color: var(--texto);
+            padding: 24px;
+            border-radius: 20px;
+        }
+
+        .form-box label {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--azul);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .form-box input,
+        .form-box select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DDE6F2;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .result {
+            margin-top: 14px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #F1F5F9;
+            color: var(--azul);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .metric {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #E8EEF8;
+            box-shadow: 0 12px 28px rgba(6, 45, 119, 0.06);
+        }
+
+        .metric h3 {
+            font-size: 28px;
+            color: var(--azul);
+        }
+
+        .metric p {
+            font-size: 13px;
+            color: var(--gris);
+            margin-top: 6px;
+        }
+
+        .footer {
+            background: #03153A;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            color: #CBD5E1;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero,
+            .simulator {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .modules {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <div>
+            <h2>Aseguradora Sucre</h2>
+            <span>Sistema Empresarial Inteligente</span>
+        </div>
+    </div>
+    <nav>
+        <a href="#modulos">Módulos</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#proyecto">Proyecto</a>
+        <a href="/polizas">Pólizas</a>
+    </nav>
+</header>
+
+<section class="hero" id="proyecto">
+    <div>
+        <div class="badge">Java + Spring Boot MVC + Thymeleaf</div>
+
+        <h1>Sistema Inteligente de Gestión y Detección de Fraudes</h1>
+
+        <p>
+            Plataforma empresarial diseñada para la Aseguradora Sucre en Cuenca, Ecuador.
+            El sistema permite organizar clientes, pólizas, reclamos, pagos, auditorías,
+            validaciones de fraude, transformación digital y futuros indicadores de madurez empresarial.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#modulos" class="btn btn-primary">
+                Ver módulos del sistema
+            </a>
+
+            <a href="#simulador" class="btn btn-secondary">
+                Probar simulador
+            </a>
+
+            <a href="/polizas" class="btn btn-primary">
+                Ver Pólizas
+            </a>
+
+            <a href="/clientes" class="btn btn-secondary">
+                Ver Clientes
+            </a>
+
+        </div>
+
+    <div class="panel">
+        <h3>Información del proyecto</h3>
+
+        <div class="status">
+            <span>Asignatura</span>
+            <strong>POO con Java</strong>
+        </div>
+
+        <div class="status">
+            <span>Arquitectura</span>
+            <strong>MVC moderno</strong>
+        </div>
+
+        <div class="status">
+            <span>Frontend</span>
+            <strong>HTML + Thymeleaf</strong>
+        </div>
+
+        <div class="status">
+            <span>Backend</span>
+            <strong>Spring Boot</strong>
+        </div>
+
+        <div class="status">
+            <span>Base de datos futura</span>
+            <strong>MySQL</strong>
+        </div>
+
+        <div class="status">
+            <span>Enfoque</span>
+            <strong>Fraude financiero</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="modulos">
+    <div class="section-title">
+        <span>Índice principal</span>
+        <h2>Módulos del sistema empresarial</h2>
+        <p>Organización general de la plataforma según el modelo UML desarrollado.</p>
+    </div>
+
+    <div class="modules">
+        <div class="card">
+            <div class="card-icon">👥</div>
+            <h3>Gestión Comercial</h3>
+            <p>
+                Administra clientes, agentes, pólizas, seguros vehiculares, seguros médicos
+                y coberturas contratadas.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💰</div>
+            <h3>Gestión Financiera</h3>
+            <p>
+                Controla pagos de primas, facturas, detalle de factura, transacciones,
+                métodos de pago y análisis financiero.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚨</div>
+            <h3>Gestión de Reclamos</h3>
+            <p>
+                Registra siniestros, reclamos, documentos, auditorías, alertas y validaciones
+                de posible fraude.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>Transformación Digital</h3>
+            <p>
+                Integra portal de autogestión, chatbot, inspección automatizada,
+                procesos digitales e indicadores del dashboard.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Madurez Digital</h3>
+            <p>
+                Evalúa el nivel de digitalización, procesos automatizados, áreas críticas
+                y recomendaciones de mejora empresarial.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>Administración</h3>
+            <p>
+                Gestiona usuarios internos, usuarios clientes, roles, permisos, empleados,
+                sucursales y bitácora del sistema.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="simulador">
+    <div class="simulator">
+        <div>
+            <h2>Simulador de Riesgo de Fraude</h2>
+            <p>
+                Este simulador representa la lógica inicial del sistema. Permite estimar
+                el nivel de riesgo de un reclamo según el monto solicitado, la cantidad de
+                reclamos previos y la documentación presentada.
+            </p>
+            <br>
+            <p>
+                En la versión final, esta lógica se conectará con las clases Java,
+                servicios, repositorios, base de datos y dashboard financiero.
+            </p>
+        </div>
+
+        <div class="form-box">
+            <label>Monto solicitado del reclamo</label>
+            <input type="number" id="monto" placeholder="Ejemplo: 12000">
+
+            <label>Cantidad de reclamos previos del cliente</label>
+            <input type="number" id="reclamos" placeholder="Ejemplo: 3">
+
+            <label>Documentos presentados</label>
+            <select id="documentos">
+                <option value="completos">Documentos completos</option>
+                <option value="incompletos">Documentos incompletos</option>
+                <option value="sospechosos">Documentos sospechosos</option>
+            </select>
+
+            <button class="btn btn-primary" style="width:100%;" onclick="calcularRiesgo()">
+                Calcular riesgo
+            </button>
+
+            <div class="result" id="resultado">
+                Resultado del análisis aparecerá aquí.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="dashboard">
+    <div class="section-title">
+        <span>Vista ejecutiva</span>
+        <h2>Indicadores para el futuro dashboard</h2>
+        <p>Estos indicadores se conectan directamente con las clases del UML.</p>
+    </div>
+
+    <div class="dashboard">
+        <div class="metric">
+            <h3>128</h3>
+            <p>Reclamos registrados</p>
+        </div>
+
+        <div class="metric">
+            <h3>23%</h3>
+            <p>Reclamos sospechosos</p>
+        </div>
+
+        <div class="metric">
+            <h3>$18K</h3>
+            <p>Pérdidas evitadas</p>
+        </div>
+
+        <div class="metric">
+            <h3>76%</h3>
+            <p>Madurez digital</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>
+        © 2026 Proyecto Integrador | Sistema Empresarial para Aseguradora Sucre |
+        Programación Orientada a Objetos con Java
+    </p>
+</footer>
+
+<script>
+    function calcularRiesgo() {
+        let monto = Number(document.getElementById("monto").value);
+        let reclamos = Number(document.getElementById("reclamos").value);
+        let documentos = document.getElementById("documentos").value;
+        let resultado = document.getElementById("resultado");
+
+        let puntaje = 0;
+
+        if (monto > 20000) {
+            puntaje += 50;
+        } else if (monto > 10000) {
+            puntaje += 30;
+        } else {
+            puntaje += 10;
+        }
+
+        if (reclamos >= 5) {
+            puntaje += 35;
+        } else if (reclamos >= 2) {
+            puntaje += 20;
+        } else {
+            puntaje += 5;
+        }
+
+        if (documentos === "sospechosos") {
+            puntaje += 40;
+        } else if (documentos === "incompletos") {
+            puntaje += 20;
+        } else {
+            puntaje += 5;
+        }
+
+        if (puntaje >= 80) {
+            resultado.style.background = "#FEE2E2";
+            resultado.style.color = "#DC2626";
+            resultado.innerHTML = "RIESGO ALTO: posible fraude detectado. Requiere auditoría.";
+        } else if (puntaje >= 50) {
+            resultado.style.background = "#FEF3C7";
+            resultado.style.color = "#B45309";
+            resultado.innerHTML = "RIESGO MEDIO: el reclamo necesita revisión adicional.";
+        } else {
+            resultado.style.background = "#DCFCE7";
+            resultado.style.color = "#15803D";
+            resultado.innerHTML = "RIESGO BAJO: el reclamo puede continuar el proceso normal.";
+        }
+    }
+</script>
+
+</body>
+</html>

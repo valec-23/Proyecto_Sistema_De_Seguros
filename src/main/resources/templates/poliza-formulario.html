@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Póliza</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand text-decoration-none" th:href="@{/polizas}">
+            Sistema de Gestión de Seguros
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+                <div class="card-body p-4">
+
+                    <h2 class="mb-2">Registrar Nueva Póliza</h2>
+                    <p class="text-muted mb-4">
+                        Formulario con validaciones directas y relación entre Póliza y Cliente.
+                    </p>
+
+                    <div th:if="${mensajeError}" class="alert alert-danger" th:text="${mensajeError}"></div>
+
+                    <form th:action="@{/polizas/guardar}" th:object="${poliza}" method="post" novalidate>
+
+                        <div class="mb-3">
+                            <label class="form-label">Número de Póliza</label>
+                            <input type="text"
+                                   th:class="${errores != null and errores.containsKey('numeroPoliza') ? 'form-control is-invalid' : 'form-control'}"
+                                   th:field="*{numeroPoliza}"
+                                   placeholder="Ejemplo: POL-004">
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${errores != null and errores.containsKey('numeroPoliza')}"
+                                 th:text="${errores.get('numeroPoliza')}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Cliente relacionado</label>
+                            <select th:class="${errores != null and errores.containsKey('clienteId') ? 'form-select is-invalid' : 'form-select'}"
+                                    th:field="*{clienteId}">
+                                <option value="">Seleccione un cliente</option>
+                                <option th:each="cliente : ${clientes}"
+                                        th:value="${cliente.id}"
+                                        th:text="${cliente.nombre}">
+                                </option>
+                            </select>
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${errores != null and errores.containsKey('clienteId')}"
+                                 th:text="${errores.get('clienteId')}"></div>
+
+                            <div class="form-text">
+                                Un cliente puede tener varias pólizas, pero cada póliza pertenece a un cliente.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Seguro</label>
+                            <input type="text"
+                                   th:class="${errores != null and errores.containsKey('tipoSeguro') ? 'form-control is-invalid' : 'form-control'}"
+                                   th:field="*{tipoSeguro}"
+                                   placeholder="Vehicular, Vida, Hogar, Médico...">
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${errores != null and errores.containsKey('tipoSeguro')}"
+                                 th:text="${errores.get('tipoSeguro')}"></div>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Monto asegurado</label>
+                                <input type="number"
+                                       step="0.01"
+                                       th:class="${errores != null and errores.containsKey('montoAsegurado') ? 'form-control is-invalid' : 'form-control'}"
+                                       th:field="*{montoAsegurado}"
+                                       placeholder="15000.00">
+
+                                <div class="invalid-feedback d-block"
+                                     th:if="${errores != null and errores.containsKey('montoAsegurado')}"
+                                     th:text="${errores.get('montoAsegurado')}"></div>
+
+                                <div class="form-text">
+                                    Regla: si la póliza está activa, el monto asegurado debe ser mayor que cero.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prima mensual</label>
+                                <input type="number"
+                                       step="0.01"
+                                       th:class="${errores != null and errores.containsKey('primaMensual') ? 'form-control is-invalid' : 'form-control'}"
+                                       th:field="*{primaMensual}"
+                                       placeholder="450.00">
+
+                                <div class="invalid-feedback d-block"
+                                     th:if="${errores != null and errores.containsKey('primaMensual')}"
+                                     th:text="${errores.get('primaMensual')}"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Fecha de inicio</label>
+                            <input type="date"
+                                   th:class="${errores != null and errores.containsKey('fechaInicio') ? 'form-control is-invalid' : 'form-control'}"
+                                   th:field="*{fechaInicio}">
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${errores != null and errores.containsKey('fechaInicio')}"
+                                 th:text="${errores.get('fechaInicio')}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label d-block">Estado de la póliza</label>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       th:field="*{estadoPoliza}"
+                                       value="Activa">
+                                <label class="form-check-label">Activa</label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       th:field="*{estadoPoliza}"
+                                       value="Pendiente">
+                                <label class="form-check-label">Pendiente</label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       th:field="*{estadoPoliza}"
+                                       value="Cancelada">
+                                <label class="form-check-label">Cancelada</label>
+                            </div>
+
+                            <div class="text-danger small mt-1"
+                                 th:if="${errores != null and errores.containsKey('estadoPoliza')}"
+                                 th:text="${errores.get('estadoPoliza')}"></div>
+                        </div>
+
+                        <div class="form-check form-switch mb-3">
+                            <input type="checkbox"
+                                   th:class="${errores != null and errores.containsKey('renovacionAutomatica') ? 'form-check-input is-invalid' : 'form-check-input'}"
+                                   th:field="*{renovacionAutomatica}">
+                            <label class="form-check-label">Renovación automática</label>
+
+                            <div class="text-danger small mt-1"
+                                 th:if="${errores != null and errores.containsKey('renovacionAutomatica')}"
+                                 th:text="${errores.get('renovacionAutomatica')}"></div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Descripción / observaciones</label>
+                            <textarea rows="4"
+                                      th:class="${errores != null and errores.containsKey('descripcion') ? 'form-control is-invalid' : 'form-control'}"
+                                      th:field="*{descripcion}"
+                                      placeholder="Detalle comercial de la póliza..."></textarea>
+
+                            <div class="invalid-feedback d-block"
+                                 th:if="${errores != null and errores.containsKey('descripcion')}"
+                                 th:text="${errores.get('descripcion')}"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            Guardar
+                        </button>
+
+                        <a th:href="@{/polizas}" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
